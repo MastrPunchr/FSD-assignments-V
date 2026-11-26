@@ -24,6 +24,7 @@ export function isPriority(value: unknown): value is Priority {
 //   - tags is either missing/undefined, or an array in which every element is a string
 // Check each property with `'name' in value` before reading it (see the isUser example in Lesson 3).
 export function isTask(value: unknown): value is Task {
+  //inverted the if statement to reduce complexity and make the program exit faster :3
   if (
     typeof value !== "object" ||
     value === null ||
