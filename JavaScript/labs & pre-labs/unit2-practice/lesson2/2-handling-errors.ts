@@ -19,7 +19,16 @@ const BASE_URL = 'https://reqres.in/api';
 // 'Request failed with status <status>'.
 // Example: getUser(23) rejects with 'Request failed with status 404'.
 export async function getUser(id: number): Promise<User> {
-  throw new Error('Not implemented');
+  const response = await fetch(`${BASE_URL}/users/${id}`, {
+      headers: {'x-api-key': API_KEY},
+  });
+
+  if(!response.ok) {
+    throw new Error(`request failed with status: ${response.status}`);
+  }
+
+  const result = await response.json();
+  return result.data;
 }
 
 // Resolves with the user who has this id, or with null if the request fails for any reason:
@@ -27,7 +36,12 @@ export async function getUser(id: number): Promise<User> {
 // Use getUser and try/catch.
 // Example: getUserOrNull(23) resolves with null.
 export async function getUserOrNull(id: number): Promise<User | null> {
-  throw new Error('Not implemented');
+  try {
+    return await getUser(id);
+  }
+  catch {
+    return null;
+  }
 }
 
 // Extra (if you finish early):
@@ -36,5 +50,11 @@ export async function getUserOrNull(id: number): Promise<User | null> {
 // Examples: describeUser(2) resolves with 'Janet Weaver (janet.weaver@reqres.in)'.
 //           describeUser(23) resolves with 'Could not load user 23: Request failed with status 404'.
 export async function describeUser(id: number): Promise<string> {
-  throw new Error('Not implemented');
+  try {
+    const user = await getUser(id);
+    return `${user.first_name} ${user.last_name} (${user.email})`;
+  }
+  catch(error) {
+    return `could not load user ${id}: ${(error as Error).message}`;
+  }
 }

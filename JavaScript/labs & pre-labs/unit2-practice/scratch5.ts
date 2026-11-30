@@ -52,6 +52,10 @@ async function getUser(id: number): Promise<User>{
     const response = await fetch(`${BASE_URL}/users/${id}`, {
         headers: {'x-api-key': API_KEY}
     });
+    if(!response.ok){
+        throw new Error(`Request failed with status ${response.status}`);
+    }
+
     const body = await response.json();
     return body.data;
 }
@@ -59,3 +63,47 @@ async function getUser(id: number): Promise<User>{
 //showStatus();
 //showNames();
 console.log(await getUser(2));
+
+async function showUser(id: number) {
+    try{
+        const user = await getUser(id);
+        console.log(`${user.first_name} ${user.last_name}`);
+    }
+    catch(error){
+        console.log((error as Error).message)
+    }
+}
+
+showUser(2);
+showUser(23);
+
+type UserResponse = {
+    data: User;
+}
+
+async function showName(){
+    const response = await fetch(`${BASE_URL}/users/2`, {
+        headers: {'x-api-key': API_KEY},
+    });
+    const result = await response.json();
+    if(isUser(result.data)){
+        console.log(`The first name is ${result.data.first_name}`);
+    } else {
+        console.log(`The response has no first name`);
+    }
+    
+}
+
+function isUser(value: unknown): value is User{
+    return (
+        typeof value === 'object' &&
+        value !== null &&
+        'id' in value && typeof value.id === 'number' &&
+        'email' in value && typeof value.email === 'string' &&
+        'first_name' in value && typeof value.first_name === 'string' &&
+        'last_name' in value && typeof value.last_name === 'string' &&
+        'avatar' in value && typeof value.avatar === 'string'
+    );
+}
+
+showName();
