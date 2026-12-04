@@ -1,0 +1,25 @@
+{
+  "name": "unit3-practice",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "server": "node server/shop-server.ts",
+    "server:no-cors": "node server/shop-server.ts --no-cors",
+    "notes-server": "node lesson3/notes-server.ts",
+    "dev": "vite",
+    "test": "node --test \"lesson*/*.test.ts\"",
+    "typecheck": "tsc",
+    "test:1": "node --test \"lesson1/*.test.ts\"",
+    "test:2": "node --test \"lesson2/*.test.ts\"",
+    "test:3": "node --test \"lesson3/*.test.ts\""
+  },
+  "dependencies": {
+    "axios": "^1.13.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.9.3",
+    "vite": "^8.0.0"
+  }
+}
