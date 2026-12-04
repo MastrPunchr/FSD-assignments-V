@@ -33,6 +33,5 @@ export function countActiveLoans(id: number): Promise<number> {
 // Resolves with true if the book has at least one copy on the shelf, otherwise false.
 // Resolves with false (does not reject) if there is no book with this ISBN.
 export function isBookAvailable(isbn: string): Promise<boolean> {
-  //TODO
   return getBook(isbn).then(book => !!book.copies).catch(() => false);
 }
