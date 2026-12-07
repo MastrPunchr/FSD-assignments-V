@@ -11,12 +11,22 @@ import { loadFinePolicyAsync } from './part4-creating-promises.ts';
 // Examples: 'Ana Silva has 2 active loans', 'Ben Okafor has 1 active loan', 'Chen Wei has 0 active loans'
 // An unknown id rejects with getMember's error (do not catch it here).
 export async function describeMember(id: number): Promise<string> {
-  throw new Error('Not implemented');
+  const a = await getMember(id);
+  const b = await getLoans(a.id);
+  let c = 0;
+  b.forEach((loan) => {if(!loan.returned) c++});
+  return `${a.name} has ${c} active ${c == 1? 'loan' : 'loans'}`;
 }
 
 // Resolves with the member, or with null if getMember rejects.
 export async function findMember(id: number): Promise<Member | null> {
-  throw new Error('Not implemented');
+  try{
+    const a = await getMember(id);
+    return a;
+  } 
+  catch {
+    return null;
+  }
 }
 
 // Resolves with the titles of the books this member has not returned yet, in loan order.
@@ -24,7 +34,15 @@ export async function findMember(id: number): Promise<Member | null> {
 // Example: getBorrowedTitles(1) resolves with ['Clean Code', 'Dune'].
 // Resolves with [] if the member has no active loans.
 export async function getBorrowedTitles(memberId: number): Promise<string[]> {
-  throw new Error('Not implemented');
+  const a = await getLoans(memberId);
+  const b = [];
+  for(const loan of a){
+    if(!loan.returned){
+      const name = (await getBook(loan.isbn)).title;
+      b.push(name);
+    }
+  }
+  return b;
 }
 
 // Resolves with the member's total fine, in dollars.
@@ -36,7 +54,16 @@ export async function getBorrowedTitles(memberId: number): Promise<string[]> {
 // Examples: calculateFine(1) resolves with 1, calculateFine(2) resolves with 10.
 // Rejects if the member does not exist or the branch has no fine policy (do not catch errors here).
 export async function calculateFine(memberId: number): Promise<number> {
-  throw new Error('Not implemented');
+  const member = await getMember(memberId);
+  const policy = await loadFinePolicyAsync(member.branch);
+  const loans = await getLoans(memberId);
+  let total = 0;
+  for(const loan of loans){
+    if(!loan.returned){
+      total += Math.min(policy.dailyRate * loan.daysOverdue, policy.maxFine);
+    }
+  }
+  return Math.round(total * 100) / 100;
 }
 
 // Resolves with a one-line report for the member. Use describeMember's wording for the loans,
@@ -45,11 +72,19 @@ export async function calculateFine(memberId: number): Promise<number> {
 // If anything fails, resolves (does not reject) with 'Error: ' followed by errorMessage(error),
 // for example 'Error: Member 999 not found' or 'Error: No fine policy for branch online'.
 export async function memberReport(id: number): Promise<string> {
-  throw new Error('Not implemented');
+  try{
+    const member = await getMember(id);
+    const fine = await calculateFine(id); 
+    const desc = await describeMember(id);
+    return `${desc} and owes $${fine.toFixed(2)}`;
+  }
+  catch(error){
+    return `Error: ${errorMessage(error)}`
+  }
 }
 
 // Resolves with the valid books from the old catalog system (getImportedRecords),
 // using validBooks from Part 2.
 export async function loadImportedCatalog(): Promise<Book[]> {
-  throw new Error('Not implemented');
+  return validBooks(await getImportedRecords());
 }
