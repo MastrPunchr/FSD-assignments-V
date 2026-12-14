@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Campus Events: Organizer</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Organizer page</h1>
+      <nav><a href="/">Back to Campus Events</a></nav>
+    </header>
+    <p>Part 6: each form calls one function in <code>src/part6-organizer-api.ts</code>. Open the Network tab first.</p>
+
+    <section>
+      <h2>1. Look up an event</h2>
+      <form id="get-form">
+        <input name="id" value="evt-101" required />
+        <button type="submit">Look up</button>
+      </form>
+      <p id="get-result" class="status"></p>
+    </section>
+
+    <section>
+      <h2>2. Rename an event</h2>
+      <form id="rename-form">
+        <input name="id" value="evt-102" required />
+        <input name="title" value="Resume and LinkedIn Review" required />
+        <button type="submit">Rename</button>
+      </form>
+      <p id="rename-result" class="status"></p>
+    </section>
+
+    <section>
+      <h2>3. Change the number of seats</h2>
+      <form id="capacity-form">
+        <input name="id" value="evt-103" required />
+        <input name="capacity" type="number" min="0" value="5" required />
+        <button type="submit">Save</button>
+      </form>
+      <p id="capacity-result" class="status"></p>
+    </section>
+
+    <section>
+      <h2>4. Count my bookings</h2>
+      <form id="count-form">
+        <input name="email" type="email" value="alex@mitt.ca" required />
+        <input name="password" type="password" value="sd510" required />
+        <button type="submit">Sign in and count</button>
+      </form>
+      <p id="count-result" class="status"></p>
+    </section>
+
+    <script type="module" src="/src/organizer.ts"></script>
+  </body>
+</html>

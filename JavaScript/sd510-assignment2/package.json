@@ -1,0 +1,22 @@
+{
+  "name": "sd510-assignment2",
+  "version": "1.0.0",
+  "description": "SD 510 Assignment 2: AJAX, DOM, and Networking",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "server": "node server/events-server.ts",
+    "dev": "vite",
+    "test": "node --test \"test/*.test.ts\"",
+    "typecheck": "tsc"
+  },
+  "dependencies": {
+    "axios": "^1.13.2"
+  },
+  "devDependencies": {
+    "@happy-dom/global-registrator": "^21.0.4",
+    "@types/node": "^22.10.0",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.1"
+  }
+}
